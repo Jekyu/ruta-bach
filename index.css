@@ -1,0 +1,79 @@
+#b_mapas{
+  height: 600px;
+  width: 600px;
+}
+
+       body {
+           background-color: #F7F3E8;
+           color: #1E1B18;
+           font-family: 'Inter', sans-serif;
+       }
+
+       h1, h2, h3, .font-baroque {
+           font-family: 'Cormorant Garamond', Georgia, serif;
+       }
+
+       /* Tono sepia sutil y elegante en las teselas del mapa para integrarlo al diseño pergamino */
+       .leaflet-tile-pane {
+           filter: sepia(18%) contrast(96%) brightness(98%);
+       }
+
+       /* Estilo de marcadores personalizados numerados */
+       .bach-marker {
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           width: 34px;
+           height: 34px;
+           border-radius: 9999px;
+           background-color: #2C241B;
+           color: #F7F3E8;
+           border: 2px solid #D4AF37;
+           font-family: 'Cormorant Garamond', serif;
+           font-weight: 700;
+           font-size: 16px;
+           box-shadow: 0 4px 10px rgba(30, 27, 24, 0.35);
+           transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+           cursor: pointer;
+       }
+
+       .bach-marker:hover {
+           transform: scale(1.15);
+           background-color: #6B242B;
+       }
+
+       .bach-marker.active {
+           width: 44px;
+           height: 44px;
+           background-color: #B89028;
+           color: #1E1B18;
+           border: 3px solid #1E1B18;
+           font-size: 19px;
+           box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.35), 0 6px 14px rgba(0,0,0,0.4);
+           z-index: 1000 !important;
+       }
+
+       /* Personalización de la barra de desplazamiento */
+       ::-webkit-scrollbar {
+           width: 6px;
+           height: 6px;
+       }
+       ::-webkit-scrollbar-track {
+           background: #EDE4CE;
+       }
+       ::-webkit-scrollbar-thumb {
+           background: #B89028;
+           border-radius: 9999px;
+       }
+       ::-webkit-scrollbar-thumb:hover {
+           background: #96721B;
+       }
+
+       /* Animación suave de aparición de pestañas */
+       .fade-in {
+           animation: fadeIn 0.35s ease-out forwards;
+       }
+       @keyframes fadeIn {
+           from { opacity: 0; transform: translateY(6px); }
+           to { opacity: 1; transform: translateY(0); }
+       }

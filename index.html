@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Ruta Histórica de Johann Sebastian Bach (1685–1750)</title>
+    
+    <!-- Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Leaflet.js CSS y JS vía CDN (OpenStreetMap) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Tipografías de Google Fonts: Cormorant Garamond (Serif Barroca) e Inter (Lectura limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Configuración personalizada de Tailwind para la paleta Barroca Moderna -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: {
+                            50: '#FCFBF7',
+                            100: '#F7F3E8',
+                            200: '#EDE4CE',
+                            300: '#DFD0B0',
+                            800: '#4A3F2F',
+                            900: '#2C241B'
+                        },
+                        ink: {
+                            DEFAULT: '#1E1B18',
+                            muted: '#575047',
+                            light: '#8A8175'
+                        },
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#B89028',
+                            600: '#96721B',
+                            700: '#735611'
+                        },
+                        burgundy: {
+                            DEFAULT: '#6B242B',
+                            dark: '#4D181E'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="index.css">
+    </head>
+<body class="min-h-screen flex flex-col lg:h-screen lg:overflow-hidden selection:bg-gold-400 selection:text-ink">
+
+    <!-- ENCABEZADO PRINCIPAL -->
+    <header class="bg-parchment-900 text-parchment-50 border-b-2 border-gold-500 px-4 py-3 md:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 shadow-md z-20 shrink-0">
+        <div class="flex items-center gap-3">
+            <!-- Ornamento musical SVG (Clave de Sol estilizada) -->
+            <div class="w-10 h-10 rounded-full bg-gold-500/20 border border-gold-400 flex items-center justify-center text-gold-400 shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl md:text-2xl lg:text-3xl font-bold tracking-wide text-parchment-50 leading-tight">
+                    La Ruta Histórica de <span class="text-gold-400 italic">Johann Sebastian Bach</span>
+                </h1>
+                <p class="text-xs md:text-sm text-parchment-300 font-light tracking-wider uppercase">
+                    1685 – 1750 · Cartografía biográfica, histórica y musical por Alemania
+                </p>
+            </div>
+        </div>
+
+        <!-- Botón de vista general del mapa -->
+        <button id="btn-reset-map" class="px-3.5 py-1.5 rounded-lg bg-parchment-800 hover:bg-gold-600 text-parchment-100 hover:text-white border border-gold-500/50 text-xs font-medium transition-all flex items-center gap-1.5 shadow-sm shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+            </svg>
+            Ver ruta completa
+        </button>
+    </header>
+
+    <!-- LÍNEA DE TIEMPO INTERACTIVA HORIZONTAL -->
+    <nav aria-label="Línea de tiempo cronológica" class="bg-parchment-200 border-b border-parchment-300 px-3 py-2.5 md:px-6 flex items-center justify-between gap-2 shadow-inner z-10 shrink-0">
+        <button id="btn-prev" class="px-3 py-1.5 rounded-lg bg-parchment-50 hover:bg-gold-500 text-ink hover:text-white border border-parchment-300 font-medium text-xs md:text-sm transition-colors flex items-center gap-1 disabled:opacity-40 disabled:pointer-events-none shrink-0 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            <span class="hidden sm:inline">Anterior</span>
+        </button>
+
+        <!-- Contenedor desplazable de etapas cronológicas -->
+        <div id="timeline-steps" class="flex items-center gap-1.5 md:gap-2 overflow-x-auto py-1 px-1 flex-1 justify-start lg:justify-center">
+            <!-- Los botones de cada etapa se inyectan dinámicamente vía JS -->
+        </div>
+
+        <button id="btn-next" class="px-3 py-1.5 rounded-lg bg-parchment-50 hover:bg-gold-500 text-ink hover:text-white border border-parchment-300 font-medium text-xs md:text-sm transition-colors flex items-center gap-1 disabled:opacity-40 disabled:pointer-events-none shrink-0 shadow-sm">
+            <span class="hidden sm:inline">Siguiente</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL DIVIDIDO (SPLIT-SCREEN DASHBOARD) -->
+    <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+        
+        <!-- COLUMNA IZQUIERDA: MAPA INTERACTIVO CON OPENSTREETMAP Y LEAFLET -->
+        <section class="w-full lg:w-7/12 h-[42vh] sm:h-[48vh] lg:h-full relative border-b lg:border-b-0 lg:border-r border-parchment-300 shrink-0">
+            <div id="map" class="w-full h-full z-0"></div>
+
+            <!-- Tarjeta flotante informativa sobre el mapa -->
+            <div class="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-xs bg-parchment-50/95 backdrop-blur-sm border border-gold-500/60 rounded-xl p-3 shadow-lg z-[500] pointer-events-none">
+                <div class="flex items-center justify-between text-xs text-gold-700 font-semibold uppercase tracking-wider mb-0.5">
+                    <span id="map-badge-step">Etapa 1 de 8</span>
+                    <span id="map-badge-years">1685–1695</span>
+                </div>
+                <div id="map-badge-city" class="font-baroque text-xl font-bold text-ink leading-tight">Eisenach</div>
+                <div id="map-badge-role" class="text-xs text-ink-muted truncate">Nacimiento e infancia</div>
+            </div>
+        </section>
+
+        <!-- COLUMNA DERECHA: PANEL DE INFORMACIÓN DETALLADA CON 3 PESTAÑAS -->
+        <section class="w-full lg:w-5/12 flex-1 lg:h-full flex flex-col bg-parchment-50 overflow-hidden">
+            
+            <!-- Cabecera del panel de ciudad -->
+            <div class="p-4 md:p-6 pb-3 bg-gradient-to-b from-parchment-100 to-parchment-50 border-b border-parchment-200 shrink-0">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <span id="detail-period" class="inline-block px-2.5 py-0.5 rounded-full bg-burgundy text-parchment-50 text-xs font-medium tracking-wide">
+                        1685–1695
+                    </span>
+                    <span id="detail-region" class="text-xs text-ink-light font-medium">
+                        Turingia, Alemania
+                    </span>
+                </div>
+                <h2 id="detail-city" class="text-3xl md:text-4xl font-bold text-ink leading-tight">
+                    Eisenach
+                </h2>
+                <p id="detail-subtitle" class="text-sm md:text-base text-gold-700 font-serif italic font-semibold mt-0.5">
+                    Nacimiento e infancia
+                </p>
+
+                <!-- Navegación de 3 Pestañas -->
+                <div role="tablist" class="grid grid-cols-3 gap-1.5 mt-4 bg-parchment-200/80 p-1 rounded-xl border border-parchment-300">
+                    <button role="tab" data-tab="bio" aria-selected="true" class="tab-btn active py-2 px-2 rounded-lg text-xs md:text-sm font-medium transition-all flex items-center justify-center gap-1.5 bg-parchment-50 text-ink shadow-sm border border-gold-400/50">
+                        <svg class="w-4 h-4 text-gold-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        <span>Vida y Obra</span>
+                    </button>
+                    <button role="tab" data-tab="wiki" aria-selected="false" class="tab-btn py-2 px-2 rounded-lg text-xs md:text-sm font-medium transition-all flex items-center justify-center gap-1.5 text-ink-muted hover:text-ink">
+                        <svg class="w-4 h-4 text-gold-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        <span>La Ciudad</span>
+                    </button>
+                    <button role="tab" data-tab="music" aria-selected="false" class="tab-btn py-2 px-2 rounded-lg text-xs md:text-sm font-medium transition-all flex items-center justify-center gap-1.5 text-ink-muted hover:text-ink">
+                        <svg class="w-4 h-4 text-gold-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+                        <span>Música</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenido desplazable de las 3 pestañas -->
+            <div id="tab-content-container" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-4">
+                
+                <!-- PESTAÑA 1: VIDA Y OBRA DE BACH -->
+                <div id="panel-bio" class="tab-panel fade-in space-y-4">
+                    <div class="bg-parchment-100/70 border-l-4 border-gold-500 p-3.5 rounded-r-xl">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-gold-700 block mb-0.5">Cargo y Rol Histórico</span>
+                        <p id="bio-role" class="text-sm font-medium text-ink">Infancia en el seno de una dinastía musical</p>
+                    </div>
+
+                    <div id="bio-story" class="text-sm md:text-base text-ink/90 leading-relaxed space-y-3">
+                        <!-- Párrafos biográficos dinámicos -->
+                    </div>
+
+                    <!-- Destacado de la obra clave de esta ciudad -->
+                    <div class="mt-4 p-4 rounded-xl bg-parchment-200/60 border border-parchment-300 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-burgundy font-semibold">Obra emblemática vinculada</span>
+                            <h4 id="bio-work-title" class="font-serif text-lg font-bold text-ink">Preludio y Fuga en Do Mayor, BWV 846</h4>
+                        </div>
+                        <button onclick="switchTab('music')" class="px-3 py-2 rounded-lg bg-gold-600 hover:bg-gold-700 text-white text-xs font-medium transition-colors shrink-0 shadow-sm">
+                            Escuchar obra →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 2: CONTEXTO DE LA CIUDAD (API DE WIKIPEDIA) -->
+                <div id="panel-wiki" class="tab-panel hidden fade-in space-y-4">
+                    <div class="flex items-center justify-between border-b border-parchment-200 pb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span>
+                            Enciclopedia Libre · Wikipedia en Español
+                        </span>
+                        <span id="wiki-status" class="text-xs text-ink-light italic">Cargando datos...</span>
+                    </div>
+
+                    <!-- Contenedor dinámico para la respuesta de Wikipedia -->
+                    <div id="wiki-body" class="space-y-4">
+                        <!-- Imagen y resumen se inyectan aquí -->
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 3: MÚSICA DE LA ETAPA (YOUTUBE & YOUTUBE MUSIC) -->
+                <div id="panel-music" class="tab-panel hidden fade-in space-y-4">
+                    <div class="bg-parchment-900 text-parchment-50 p-4 rounded-xl border border-gold-500/40 shadow-md">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Audición de la Etapa</span>
+                                <h3 id="music-title" class="font-serif text-xl md:text-2xl font-bold text-white mt-0.5">
+                                    Preludio y Fuga en Do Mayor, BWV 846
+                                </h3>
+                                <p id="music-bwv" class="text-xs text-parchment-300 mt-0.5">Catálogo Bach-Werke-Verzeichnis · BWV 846</p>
+                            </div>
+                        </div>
+
+                        <!-- Reproductor Embebido de YouTube Responsivo (16:9) -->
+                        <div class="relative w-full aspect-video rounded-lg overflow-hidden bg-black mt-3.5 border border-parchment-800 shadow-inner">
+                            <iframe 
+                                id="youtube-player"
+                                class="w-full h-full"
+                                src=""
+                                title="Reproductor musical de Johann Sebastian Bach"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <!-- Botón directo a YouTube Music y nota de contexto -->
+                        <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-parchment-800">
+                            <p class="text-xs text-parchment-300">
+                                ¿Deseas explorar más grabaciones e interpretaciones históricas?
+                            </p>
+                            <a id="yt-music-link" href="#" target="_blank" rel="noopener noreferrer" 
+                               class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#FF0000] hover:bg-[#D90000] text-white text-xs font-semibold transition-all shadow-sm shrink-0">
+                                <!-- Icono YouTube Music SVG -->
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm0-5.5c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1zm-2 3.5l4.5-2.5L10 9.5v5z"/>
+                                </svg>
+                                Abrir en YouTube Music
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Nota musicológica de la obra -->
+                    <div class="bg-parchment-100 border border-parchment-300 rounded-xl p-4">
+                        <h4 class="font-serif text-lg font-bold text-ink mb-1">Contexto de la Composición</h4>
+                        <p id="music-notes" class="text-sm text-ink/85 leading-relaxed">
+                            <!-- Notas sobre la obra -->
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- JAVASCRIPT DE LA APLICACIÓN -->
+    <script>
+        /**
+         * BASE DE DATOS HISTÓRICA, GEOGRÁFICA Y MUSICAL DE J. S. BACH (1685–1750)
+         * Contiene las 8 etapas cronológicas con coordenadas exactas, relato histórico,
+         * identificador de Wikipedia en español, ID de video de YouTube y enlace a YouTube Music.
+         */
+        const bachJourneyData = [
+            {
+                id: 1,
+                city: "Eisenach",
+                wikiTitle: "Eisenach",
+                region: "Turingia, Alemania",
+                years: "1685–1695",
+                subtitle: "Nacimiento e infancia",
+                coords: [50.9747, 10.3245],
+                zoom: 13,
+                role: "Infancia en el seno de una dinastía musical y escolar en la Georgenschule",
+                story: [
+                    "Johann Sebastian Bach nació en Eisenach el 21 de marzo de 1685 (calendario juliano), hijo de Johann Ambrosius Bach, director de los músicos de la ciudad, y Maria Elisabeth Lämmerhirt. Desde su más tierna infancia estuvo rodeado de música instrumental y litúrgica en la Iglesia de San Jorge (Georgenkirche), donde fue bautizado.",
+                    "Su padre le enseñó los fundamentos del violín y el clavecín, mientras que su primo Johann Christoph Bach, organista de la ciudad, le introdujo en los secretos del órgano. Sin embargo, esta etapa feliz terminó abruptamente con la muerte de su madre en 1694 y de su padre en febrero de 1695, dejándolo huérfano a los nueve años."
+                ],
+                fallbackWiki: "Eisenach es una ciudad histórica del estado federado de Turingia, Alemania, situada al pie del bosque de Turingia. Es célebre por el Castillo de Wartburg —donde Martín Lutero tradujo el Nuevo Testamento— y por ser la ciudad natal de Johann Sebastian Bach.",
+                workTitle: "Preludio y Fuga en Do Mayor, BWV 846",
+                bwv: "BWV 846 (El clave bien temperado, Libro I)",
+                youtubeId: "PXMVkQ70I88",
+                ytMusicQuery: "Bach Preludio y Fuga en Do Mayor BWV 846",
+                musicNotes: "Aunque fue compilado años más tarde en Köthen, el célebre Preludio en Do mayor BWV 846 representa la pureza pedagógica y armónica que cimentó la formación inicial de Bach en los instrumentos de teclado."
+            },
+            {
+                id: 2,
+                city: "Ohrdruf",
+                wikiTitle: "Ohrdruf",
+                region: "Turingia, Alemania",
+                years: "1695–1700",
+                subtitle: "Formación con su hermano Johann Christoph",
+                coords: [50.8278, 10.7328],
+                zoom: 13,
+                role: "Estudiante en el Liceo y aprendiz de teclado bajo tutela fraternal",
+                story: [
+                    "Tras quedar huérfano, el joven Johann Sebastian se trasladó a Ohrdruf para vivir bajo el cuidado de su hermano mayor, Johann Christoph Bach, quien era organista en la iglesia de San Miguel y había sido alumno del célebre Johann Pachelbel.",
+                    "En Ohrdruf, Bach asistió al prestigioso Liceo local y recibió lecciones rigurosas de órgano y composición. Cuenta la biografía temprana (el Nekrolog) que, ante la prohibición de su hermano de usar un manuscrito con obras de maestros como Froberger, Kerll y Pachelbel, Bach lo copió a escondidas durante seis meses a la luz de la luna."
+                ],
+                fallbackWiki: "Ohrdruf es una ciudad situada en el distrito de Gotha, en el estado de Turingia, Alemania. Ubicada en el borde norte del bosque de Turingia, desempeñó un papel fundamental en la adolescencia y formación musical temprana de Johann Sebastian Bach entre 1695 y 1700.",
+                workTitle: "Capriccio sobre la partida de su hermano querido, BWV 992",
+                bwv: "BWV 992 (Capriccio sopra la lontananza del suo fratello dilettissimo)",
+                youtubeId: "kR5c_43R_t4",
+                ytMusicQuery: "Bach Capriccio BWV 992",
+                musicNotes: "Una de las escasas obras programáticas de Bach, escrita en su juventud temprana. Retrata con afecto y humor barroco las emociones de despedida de un hermano que parte de viaje, culminando en una fuga que imita la corneta del postillón."
+            },
+            {
+                id: 3,
+                city: "Lüneburg",
+                wikiTitle: "Luneburgo",
+                region: "Baja Sajonia, Alemania",
+                years: "1700–1702",
+                subtitle: "Coro de San Miguel y viajes a Hamburgo",
+                coords: [53.2464, 10.4115],
+                zoom: 13,
+                role: "Corista (Mettenchor) en la Iglesia de San Miguel y estudiante",
+                story: [
+                    "A los quince años, buscando independencia económica, Bach viajó más de 300 kilómetros hacia el norte hasta Lüneburg, donde fue admitido gracias a su hermosa voz de soprano en el selecto coro de maitines de la Iglesia de San Miguel (Michaeliskirche).",
+                    "Allí tuvo acceso a una extraordinaria biblioteca musical y conoció al organista Georg Böhm, quien influyó profundamente en su estilo coral. Desde Lüneburg realizó caminatas hasta Hamburgo para escuchar al legendario organista Johann Adam Reincken en la iglesia de Santa Catalina y familiarizarse con la ópera alemana."
+                ],
+                fallbackWiki: "Luneburgo (en alemán Lüneburg) es una antigua ciudad hanseática en el estado de Baja Sajonia, al norte de Alemania. Conocida por su arquitectura gótica de ladrillo y su histórica riqueza salinera, acogió a Johann Sebastian Bach como joven corista entre 1700 y 1702.",
+                workTitle: "Partita coral 'Christ, der du bist der helle Tag', BWV 766",
+                bwv: "BWV 766 (Partitas corales para órgano)",
+                youtubeId: "j4E85X_sW3s",
+                ytMusicQuery: "Bach Partita coral Christ der du bist der helle Tag BWV 766",
+                musicNotes: "Compuesta bajo el influjo directo de Georg Böhm en Lüneburg, esta serie de variaciones sobre un coral luterano demuestra el temprano dominio de Bach sobre las texturas del órgano del norte de Alemania."
+            },
+            {
+                id: 4,
+                city: "Arnstadt",
+                wikiTitle: "Arnstadt",
+                region: "Turingia, Alemania",
+                years: "1703–1707",
+                subtitle: "Primer puesto como organista y viaje a Lübeck",
+                coords: [50.8342, 10.9469],
+                zoom: 13,
+                role: "Organista de la Iglesia Nueva (Neue Kirche, hoy Bachkirche)",
+                story: [
+                    "En agosto de 1703, tras probar el flamante órgano construido por Johann Friedrich Wender, Bach asumió a los 18 años su primer cargo oficial como organista en la Iglesia Nueva de Arnstadt. Su virtuosismo ya comenzaba a asombrar a sus contemporáneos.",
+                    "En octubre de 1705 pidió un permiso de cuatro semanas para caminar más de 400 kilómetros hasta Lübeck con el fin de escuchar los célebres Abendmusiken de Dietrich Buxtehude. Bach quedó tan fascinado que se ausentó casi cuatro meses, lo que le valió severas reprimendas del consistorio de Arnstadt a su regreso, además de quejas por sus audaces armonizaciones en los corales."
+                ],
+                fallbackWiki: "Arnstadt es una de las ciudades más antiguas de Turingia, Alemania, situada a orillas del río Gera. Es mundialmente reconocida por ser el lugar donde Johann Sebastian Bach obtuvo su primer puesto titular como organista en 1703.",
+                workTitle: "Toccata y Fuga en Re menor, BWV 565",
+                bwv: "BWV 565 (Obra maestra para órgano)",
+                youtubeId: "ho9rZjlsyYY",
+                ytMusicQuery: "Bach Toccata y Fuga en Re menor BWV 565",
+                musicNotes: "La obra para órgano más célebre del repertorio universal. Su carácter improvisatorio, sus dramáticos pasajes en estilo stylus phantasticus y sus audaces disonancias reflejan el impacto de su viaje a Lübeck para escuchar a Buxtehude."
+            },
+            {
+                id: 5,
+                city: "Mühlhausen",
+                wikiTitle: "Mühlhausen (Turingia)",
+                region: "Turingia, Alemania",
+                years: "1707–1708",
+                subtitle: "Organista en San Blas y boda con Maria Barbara",
+                coords: [51.2094, 10.4589],
+                zoom: 13,
+                role: "Organista de la Iglesia de San Blas (Divi Blasii)",
+                story: [
+                    "En junio de 1707, Bach se trasladó a la ciudad imperial libre de Mühlhausen como organista de la prestigiosa iglesia de San Blas. Ese mismo año, en octubre, contrajo matrimonio con su prima segunda Maria Barbara Bach en la cercana aldea de Dornheim.",
+                    "En Mühlhausen compuso sus primeras grandes cantatas sacras y supervisó la reforma del órgano de San Blas. Sin embargo, las tensiones teológicas entre el pietismo austero de su párroco y el luteranismo ortodoxo que favorecía la música elaborada llevaron a Bach a presentar su renuncia tras apenas un año."
+                ],
+                fallbackWiki: "Mühlhausen es una histórica ciudad en el noroeste de Turingia, Alemania, célebre por sus murallas medievales conservadas y sus numerosas iglesias góticas, entre ellas Divi Blasii, donde Bach sirvió como organista entre 1707 y 1708.",
+                workTitle: "Cantata 'Gott ist mein König', BWV 71",
+                bwv: "BWV 71 (Cantata festiva para el cambio de concejo)",
+                youtubeId: "7t1_X_L238E",
+                ytMusicQuery: "Bach Cantata Gott ist mein Konig BWV 71",
+                musicNotes: "Escrita para la inauguración del nuevo concejo municipal de Mühlhausen en febrero de 1708, fue la única cantata de Bach impresa durante su vida, destacando por su brillante orquestación con trompetas, timbales y coros espaciales."
+            },
+            {
+                id: 6,
+                city: "Weimar",
+                wikiTitle: "Weimar",
+                region: "Turingia, Alemania",
+                years: "1708–1717",
+                subtitle: "Organista de la corte y Konzertmeister",
+                coords: [50.9795, 11.3235],
+                zoom: 13,
+                role: "Organista de la Corte Ducal y Maestro de Conciertos (Konzertmeister)",
+                story: [
+                    "En 1708 Bach ingresó al servicio del duque Guillermo Ernesto en Weimar. Durante estos nueve años alcanzó la cima como virtuoso del órgano, escribiendo la mayor parte de sus grandes preludios, tocatas, fugas y el Orgelbüchlein (Pequeño libro para órgano). Aquí nacieron también sus hijos Wilhelm Friedemann y Carl Philipp Emanuel.",
+                    "Ascendido a Konzertmeister en 1714 con el encargo de componer una cantata mensual, Bach estudió intensamente los conciertos italianos de Antonio Vivaldi, asimilando su claridad formal y dinamismo rítmico. Cuando en 1717 el duque le negó el puesto de Kapellmeister y Bach insistió en aceptar una oferta en Köthen, el duque lo mantuvo arrestado durante casi un mes antes de licenciarlo con desagrado."
+                ],
+                fallbackWiki: "Weimar es una ciudad culturalmente emblemática de Turingia, Alemania, célebre tanto por el clasicismo de Goethe y Schiller como por haber sido el hogar de Johann Sebastian Bach durante su gran etapa creativa como organista de corte (1708–1717).",
+                workTitle: "Passacaglia y Fuga en Do menor, BWV 582",
+                bwv: "BWV 582 (Arquitectura contrapuntística para órgano)",
+                youtubeId: "Ch5vWBtLnMY",
+                ytMusicQuery: "Bach Passacaglia y Fuga en Do menor BWV 582",
+                musicNotes: "Monumental serie de veinte variaciones sobre un bajo ostinato de ocho compases seguida de una doble fuga. Representa la síntesis perfecta entre la tradición de Buxtehude y el rigor estructural desarrollado por Bach en Weimar."
+            },
+            {
+                id: 7,
+                city: "Köthen",
+                wikiTitle: "Köthen (Anhalt)",
+                region: "Sajonia-Anhalt, Alemania",
+                years: "1717–1723",
+                subtitle: "Kapellmeister del príncipe Leopoldo; obras instrumentales",
+                coords: [51.7508, 11.9742],
+                zoom: 13,
+                role: "Maestro de Capilla (Kapellmeister) de la Corte de Anhalt-Köthen",
+                story: [
+                    "En Köthen, Bach disfrutó del más alto rango social de su carrera al servicio del joven príncipe Leopoldo de Anhalt-Köthen, un apasionado melómano que tocaba el violín, la viola da gamba y el clavecín. Debido a que la corte era calvinista y no empleaba música elaborada en el culto, Bach volcó su genio en la música instrumental, orquestal y de cámara.",
+                    "En este período surgieron los Conciertos de Brandeburgo, las Suites para violonchelo solo, las Sonatas y Partitas para violín solo y el primer libro de El clave bien temperado. Sin embargo, la tragedia golpeó en 1720 cuando su esposa Maria Barbara falleció repentinamente mientras Bach viajaba con el príncipe. En diciembre de 1721 se casó con la soprano Anna Magdalena Wilcke."
+                ],
+                fallbackWiki: "Köthen (Anhalt) es una ciudad del estado de Sajonia-Anhalt, Alemania. Su palacio residencial fue el escenario de la etapa más fecunda de Johann Sebastian Bach en el ámbito de la música instrumental y de cámara entre 1717 y 1723.",
+                workTitle: "Concierto de Brandeburgo N.º 3 en Sol mayor, BWV 1048",
+                bwv: "BWV 1048 (Seis Conciertos de Brandeburgo)",
+                youtubeId: "pdsyNwUoON0",
+                ytMusicQuery: "Bach Concierto de Brandeburgo 3 BWV 1048",
+                musicNotes: "Escrito para una brillante formación de nueve instrumentos de cuerda divididos en tres grupos (tres violines, tres violas y tres violonchelos) más bajo continuo, es un prodigio de energía rítmica y diálogo contrapuntístico."
+            },
+            {
+                id: 8,
+                city: "Leipzig",
+                wikiTitle: "Leipzig",
+                region: "Sajonia, Alemania",
+                years: "1723–1750",
+                subtitle: "Thomaskantor en Santo Tomás; obras sacras monumentales",
+                coords: [51.3397, 12.3731],
+                zoom: 13,
+                role: "Thomaskantor (Cantor de Santo Tomás) y Director Musices de la ciudad",
+                story: [
+                    "En mayo de 1723, Bach asumió uno de los cargos musicales más prestigiosos de la Alemania protestante: Cantor de la Iglesia y Escuela de Santo Tomás (Thomaskirche) y director musical de las principales iglesias de Leipzig. Allí residió los últimos 27 años de su vida.",
+                    "Durante sus primeros años compuso ciclos completos de cantatas semanales para todo el año litúrgico, además de monumentos universales como la Pasión según San Juan, la Pasión según San Mateo, el Oratorio de Navidad y la Misa en Si menor. En su última década, dirigiendo el Collegium Musicum y explorando las cumbres de la especulación contrapuntística, creó las Variaciones Goldberg, la Ofrenda Musical y El arte de la fuga antes de fallecer en Leipzig el 28 de julio de 1750."
+                ],
+                fallbackWiki: "Leipzig es la ciudad más poblada del estado federado de Sajonia, Alemania. Célebre por su tradición comercial, universitaria y musical, fue el hogar de Johann Sebastian Bach desde 1723 hasta su muerte en 1750, donde reposan sus restos en la Iglesia de Santo Tomás.",
+                workTitle: "Pasión según San Mateo, BWV 244 / El arte de la fuga, BWV 1080",
+                bwv: "BWV 244 (Coro inicial: 'Kommt, ihr Töchter, helft mir klagen')",
+                youtubeId: "ZwVW1ttVhuQ",
+                ytMusicQuery: "Bach Pasion segun San Mateo BWV 244",
+                musicNotes: "Considerada una de las cumbres espirituales y artísticas de la humanidad, la Pasión según San Mateo despliega doble coro y doble orquesta en Leipzig para narrar el drama evangélico con una profundidad expresiva sin igual."
+            }
+        ];
+
+        // Variables de estado de la aplicación
+        let currentIndex = 0;
+        let currentTab = 'bio';
+        let map;
+        let markers = [];
+        let fullRoutePolyline;
+        let activeRoutePolyline;
+        const wikiCache = {}; // Caché en memoria para no repetir peticiones a Wikipedia
+
+        /**
+         * Inicializa el mapa de Leaflet con teselas de OpenStreetMap,
+         * dibuja la ruta histórica completa y coloca los marcadores numerados.
+         */
+        function initMap() {
+            // Crear mapa centrado en Alemania central
+            map = L.map('map', {
+                zoomControl: true,
+                scrollWheelZoom: true
+            }).setView([51.5, 11.2], 7);
+
+            // Capa base de OpenStreetMap
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 18,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> colaboradores'
+            }).addTo(map);
+
+            // Extraer array de coordenadas en orden cronológico
+            const allCoords = bachJourneyData.map(item => item.coords);
+
+            // Línea de ruta completa (trazo punteado sutil en color tinta/dorado)
+            fullRoutePolyline = L.polyline(allCoords, {
+                color: '#735611',
+                weight: 3,
+                opacity: 0.45,
+                dashArray: '8, 8'
+            }).addTo(map);
+
+            // Línea de progreso recorrido hasta la etapa actual (trazo continuo borgoña/dorado)
+            activeRoutePolyline = L.polyline([allCoords[0]], {
+                color: '#6B242B',
+                weight: 4.5,
+                opacity: 0.9
+            }).addTo(map);
+
+            // Crear marcadores numerados interactivos para cada ciudad
+            bachJourneyData.forEach((stage, index) => {
+                const customIcon = L.divIcon({
+                    className: 'custom-div-icon',
+                    html: `<div id="marker-pin-${index}" class="bach-marker ${index === 0 ? 'active' : ''}">${stage.id}</div>`,
+                    iconSize: [38, 38],
+                    iconAnchor: [19, 19]
+                });
+
+                const marker = L.marker(stage.coords, { icon: customIcon })
+                    .addTo(map)
+                    .bindTooltip(`<strong>${stage.id}. ${stage.city}</strong> (${stage.years})`, {
+                        direction: 'top',
+                        offset: [0, -16]
+                    });
+
+                // Al hacer clic en un marcador, navegar a esa etapa
+                marker.on('click', () => {
+                    selectStage(index);
+                });
+
+                markers.push(marker);
+            });
+        }
+
+        /**
+         * Construye los botones de etapas en la barra de línea de tiempo horizontal
+         */
+        function renderTimeline() {
+            const container = document.getElementById('timeline-steps');
+            container.innerHTML = '';
+
+            bachJourneyData.forEach((stage, index) => {
+                const btn = document.createElement('button');
+                btn.id = `timeline-btn-${index}`;
+                btn.className = `timeline-step px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 border shrink-0 ${
+                    index === currentIndex
+                        ? 'bg-burgundy text-parchment-50 border-gold-400 shadow-sm font-semibold'
+                        : 'bg-parchment-50/80 text-ink-muted hover:bg-parchment-100 hover:text-ink border-parchment-300'
+                }`;
+                btn.innerHTML = `
+                    <span class="w-4 h-4 rounded-full text-[10px] flex items-center justify-center font-bold ${
+                        index === currentIndex ? 'bg-gold-400 text-ink' : 'bg-parchment-200 text-ink'
+                    }">${stage.id}</span>
+                    <span>${stage.city}</span>
+                    <span class="hidden xl:inline text-[11px] opacity-75">(${stage.years.split('–')[0]})</span>
+                `;
+                btn.addEventListener('click', () => selectStage(index));
+                container.appendChild(btn);
+            });
+        }
+
+        /**
+         * Selecciona una etapa cronológica, actualiza el mapa con vuelo suave (flyTo),
+         * resalta la línea de recorrido y actualiza las 3 pestañas del panel derecho.
+         */
+        function selectStage(index) {
+            if (index < 0 || index >= bachJourneyData.length) return;
+            currentIndex = index;
+            const stage = bachJourneyData[index];
+
+            // 1. Actualizar estado visual de los marcadores en el mapa
+            bachJourneyData.forEach((_, idx) => {
+                const pinEl = document.getElementById(`marker-pin-${idx}`);
+                if (pinEl) {
+                    if (idx === index) {
+                        pinEl.classList.add('active');
+                    } else {
+                        pinEl.classList.remove('active');
+                    }
+                }
+            });
+
+            // 2. Actualizar línea de ruta recorrida hasta la ciudad seleccionada
+            const traversedCoords = bachJourneyData.slice(0, index + 1).map(s => s.coords);
+            activeRoutePolyline.setLatLngs(traversedCoords);
+
+            // 3. Animación suave de cámara (flyTo) hacia la ciudad
+            map.flyTo(stage.coords, stage.zoom, {
+                duration: 1.4,
+                easeLinearity: 0.25
+            });
+
+            // 4. Actualizar tarjeta flotante en el mapa
+            document.getElementById('map-badge-step').textContent = `Etapa ${stage.id} de ${bachJourneyData.length}`;
+            document.getElementById('map-badge-years').textContent = stage.years;
+            document.getElementById('map-badge-city').textContent = stage.city;
+            document.getElementById('map-badge-role').textContent = stage.subtitle;
+
+            // 5. Actualizar botones de navegación Anterior / Siguiente y Línea de tiempo
+            document.getElementById('btn-prev').disabled = (index === 0);
+            document.getElementById('btn-next').disabled = (index === bachJourneyData.length - 1);
+            renderTimeline();
+
+            // Desplazar suavemente el botón activo a la vista en móviles/tablets
+            const activeTimelineBtn = document.getElementById(`timeline-btn-${index}`);
+            if (activeTimelineBtn) {
+                activeTimelineBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+
+            // 6. Actualizar cabecera del panel derecho
+            document.getElementById('detail-period').textContent = stage.years;
+            document.getElementById('detail-region').textContent = stage.region;
+            document.getElementById('detail-city').textContent = stage.city;
+            document.getElementById('detail-subtitle').textContent = stage.subtitle;
+
+            // 7. Actualizar Pestaña 1: Vida y Obra de Bach
+            document.getElementById('bio-role').textContent = stage.role;
+            document.getElementById('bio-work-title').textContent = stage.workTitle;
+            const storyContainer = document.getElementById('bio-story');
+            storyContainer.innerHTML = stage.story.map(paragraph => `<p>${paragraph}</p>`).join('');
+
+            // 8. Actualizar Pestaña 2: Contexto de la Ciudad (Wikipedia REST API)
+            loadWikipediaSummary(stage);
+
+            // 9. Actualizar Pestaña 3: Música de la Etapa (YouTube + YouTube Music)
+            document.getElementById('music-title').textContent = stage.workTitle;
+            document.getElementById('music-bwv').textContent = stage.bwv;
+            document.getElementById('music-notes').textContent = stage.musicNotes;
+
+            // Actualizar iframe de YouTube (solo si cambia la URL para evitar parpadeos innecesarios)
+            const ytPlayer = document.getElementById('youtube-player');
+            const embedUrl = `https://www.youtube.com/embed/${stage.youtubeId}?rel=0`;
+            if (ytPlayer.src !== embedUrl) {
+                ytPlayer.src = embedUrl;
+            }
+
+            // Actualizar enlace de búsqueda directa en YouTube Music
+            const ytMusicUrl = `https://music.youtube.com/search?q=${encodeURIComponent(stage.ytMusicQuery)}`;
+            document.getElementById('yt-music-link').href = ytMusicUrl;
+
+            // Reiniciar scroll del panel derecho arriba
+            document.getElementById('tab-content-container').scrollTop = 0;
+        }
+
+        /**
+         * Consulta la API REST oficial de Wikipedia en español sin problemas de CORS
+         * Endpoint: https://es.wikipedia.org/api/rest_v1/page/summary/{Titulo}
+         */
+        async function loadWikipediaSummary(stage) {
+            const wikiBody = document.getElementById('wiki-body');
+            const wikiStatus = document.getElementById('wiki-status');
+
+            // Si ya está en caché, renderizar inmediatamente
+            if (wikiCache[stage.wikiTitle]) {
+                renderWikipediaContent(wikiCache[stage.wikiTitle], stage, true);
+                return;
+            }
+
+            wikiStatus.textContent = 'Consultando Wikipedia...';
+            wikiBody.innerHTML = `
+                <div class="animate-pulse space-y-3 py-2">
+                    <div class="h-40 bg-parchment-200 rounded-xl w-full"></div>
+                    <div class="h-4 bg-parchment-200 rounded w-3/4"></div>
+                    <div class="h-4 bg-parchment-200 rounded w-full"></div>
+                    <div class="h-4 bg-parchment-200 rounded w-5/6"></div>
+                </div>
+            `;
+
+            try {
+                // La API REST v1 de Wikipedia soporta CORS de forma nativa con origin=*
+                const encodedTitle = encodeURIComponent(stage.wikiTitle);
+                const endpoint = `https://es.wikipedia.org/api/rest_v1/page/summary/${encodedTitle}`;
+                
+                const response = await fetch(endpoint, {
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error ${response.status}`);
+                }
+
+                const data = await response.json();
+                wikiCache[stage.wikiTitle] = data;
+                renderWikipediaContent(data, stage, true);
+            } catch (error) {
+                console.warn(`No se pudo cargar Wikipedia para ${stage.city}, usando respaldo elegante:`, error);
+                renderWikipediaContent(null, stage, false);
+            }
+        }
+
+        /**
+         * Renderiza los datos obtenidos de Wikipedia o el texto de respaldo elegante
+         */
+        function renderWikipediaContent(data, stage, isLive) {
+            const wikiBody = document.getElementById('wiki-body');
+            const wikiStatus = document.getElementById('wiki-status');
+
+            if (isLive && data && data.extract) {
+                wikiStatus.textContent = 'Sincronizado con Wikipedia';
+                const imageUrl = data.originalimage?.source || data.thumbnail?.source || null;
+                const articleUrl = data.content_urls?.desktop?.page || `https://es.wikipedia.org/wiki/${encodeURIComponent(stage.wikiTitle)}`;
+                const description = data.description ? `<p class="text-xs font-medium text-gold-700 uppercase tracking-wider mb-2">${data.description}</p>` : '';
+
+                wikiBody.innerHTML = `
+                    ${imageUrl ? `
+                        <figure class="rounded-xl overflow-hidden border border-parchment-300 shadow-sm bg-parchment-200">
+                            <img src="${imageUrl}" alt="Vista histórica de ${stage.city}" 
+                                 class="w-full h-48 md:h-56 object-cover"
+                                 onerror="this.parentElement.style.display='none'">
+                            <figcaption class="px-3 py-1.5 text-[11px] text-ink-muted bg-parchment-100 border-t border-parchment-200">
+                                Archivo gráfico de ${stage.city} · Wikimedia Commons
+                            </figcaption>
+                        </figure>
+                    ` : ''}
+                    <div>
+                        ${description}
+                        <p class="text-sm md:text-base text-ink/90 leading-relaxed">${data.extract}</p>
+                    </div>
+                    <div class="pt-2">
+                        <a href="${articleUrl}" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-parchment-200 hover:bg-gold-500 text-ink hover:text-white text-xs font-semibold transition-colors border border-parchment-300">
+                            Leer artículo completo en Wikipedia
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        </a>
+                    </div>
+                `;
+            } else {
+                // Respaldo elegante en caso de estar sin conexión o fallo de red
+                wikiStatus.textContent = 'Reseña histórica local';
+                const articleUrl = `https://es.wikipedia.org/wiki/${encodeURIComponent(stage.wikiTitle)}`;
+                wikiBody.innerHTML = `
+                    <div class="p-4 rounded-xl bg-parchment-100 border border-parchment-300 space-y-3">
+                        <p class="text-sm md:text-base text-ink/90 leading-relaxed">${stage.fallbackWiki}</p>
+                        <a href="${articleUrl}" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-parchment-200 hover:bg-gold-500 text-ink hover:text-white text-xs font-semibold transition-colors">
+                            Consultar en Wikipedia externa →
+                        </a>
+                    </div>
+                `;
+            }
+        }
+
+        /**
+         * Cambia entre las 3 pestañas del panel de detalles ('bio', 'wiki', 'music')
+         */
+        function switchTab(tabName) {
+            currentTab = tabName;
+
+            // Actualizar estilos de los botones de pestaña
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-tab') === tabName;
+                btn.setAttribute('aria-selected', isSelected);
+                if (isSelected) {
+                    btn.classList.add('bg-parchment-50', 'text-ink', 'shadow-sm', 'border', 'border-gold-400/50');
+                    btn.classList.remove('text-ink-muted');
+                } else {
+                    btn.classList.remove('bg-parchment-50', 'text-ink', 'shadow-sm', 'border', 'border-gold-400/50');
+                    btn.classList.add('text-ink-muted');
+                }
+            });
+
+            // Mostrar el panel correspondiente
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            const targetPanel = document.getElementById(`panel-${tabName}`);
+            if (targetPanel) {
+                targetPanel.classList.remove('hidden');
+            }
+        }
+
+        // Eventos iniciales al cargar el DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            initMap();
+            selectStage(0); // Iniciar en Eisenach (1685–1695)
+
+            // Eventos de pestañas
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    switchTab(btn.getAttribute('data-tab'));
+                });
+            });
+
+            // Botones Anterior / Siguiente
+            document.getElementById('btn-prev').addEventListener('click', () => {
+                if (currentIndex > 0) selectStage(currentIndex - 1);
+            });
+
+            document.getElementById('btn-next').addEventListener('click', () => {
+                if (currentIndex < bachJourneyData.length - 1) selectStage(currentIndex + 1);
+            });
+
+            // Botón para ver el encuadre completo de toda la ruta en Alemania
+            document.getElementById('btn-reset-map').addEventListener('click', () => {
+                if (fullRoutePolyline) {
+                    map.flyToBounds(fullRoutePolyline.getBounds(), {
+                        padding: [45, 45],
+                        duration: 1.2
+                    });
+                }
+            });
+
+            // Soporte de teclado (Flechas izquierda/derecha para avanzar o retroceder etapas)
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' && currentIndex < bachJourneyData.length - 1) {
+                    selectStage(currentIndex + 1);
+                } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                    selectStage(currentIndex - 1);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
