@@ -1,170 +1,170 @@
 [
-    {
-        id: 1,
-        city: "Eisenach",
-        wikiTitle: "Eisenach",
-        region: "Turingia, Alemania",
-        years: "1685–1695",
-        subtitle: "Nacimiento e infancia",
-        coords: [50.9747, 10.3245],
-        zoom: 13,
-        role: "Infancia en el seno de una dinastía musical y escolar en la Georgenschule",
-        story: [
-            "Johann Sebastian Bach nació en Eisenach el 21 de marzo de 1685 (calendario juliano), hijo de Johann Ambrosius Bach, director de los músicos de la ciudad, y Maria Elisabeth Lämmerhirt. Desde su más tierna infancia estuvo rodeado de música instrumental y litúrgica en la Iglesia de San Jorge (Georgenkirche), donde fue bautizado.",
-            "Su padre le enseñó los fundamentos del violín y el clavecín, mientras que su primo Johann Christoph Bach, organista de la ciudad, le introdujo en los secretos del órgano. Sin embargo, esta etapa feliz terminó abruptamente con la muerte de su madre en 1694 y de su padre en febrero de 1695, dejándolo huérfano a los nueve años."
-        ],
-        fallbackWiki: "Eisenach es una ciudad histórica del estado federado de Turingia, Alemania, situada al pie del bosque de Turingia. Es célebre por el Castillo de Wartburg —donde Martín Lutero tradujo el Nuevo Testamento— y por ser la ciudad natal de Johann Sebastian Bach.",
-        workTitle: "Preludio y Fuga en Do Mayor, BWV 846",
-        bwv: "BWV 846 (El clave bien temperado, Libro I)",
-        youtubeId: "PXMVkQ70I88",
-        ytMusicQuery: "Bach Preludio y Fuga en Do Mayor BWV 846",
-        musicNotes: "Aunque fue compilado años más tarde en Köthen, el célebre Preludio en Do mayor BWV 846 representa la pureza pedagógica y armónica que cimentó la formación inicial de Bach en los instrumentos de teclado."
-    },
-    {
-        id: 2,
-        city: "Ohrdruf",
-        wikiTitle: "Ohrdruf",
-        region: "Turingia, Alemania",
-        years: "1695–1700",
-        subtitle: "Formación con su hermano Johann Christoph",
-        coords: [50.8278, 10.7328],
-        zoom: 13,
-        role: "Estudiante en el Liceo y aprendiz de teclado bajo tutela fraternal",
-        story: [
-            "Tras quedar huérfano, el joven Johann Sebastian se trasladó a Ohrdruf para vivir bajo el cuidado de su hermano mayor, Johann Christoph Bach, quien era organista en la iglesia de San Miguel y había sido alumno del célebre Johann Pachelbel.",
-            "En Ohrdruf, Bach asistió al prestigioso Liceo local y recibió lecciones rigurosas de órgano y composición. Cuenta la biografía temprana (el Nekrolog) que, ante la prohibición de su hermano de usar un manuscrito con obras de maestros como Froberger, Kerll y Pachelbel, Bach lo copió a escondidas durante seis meses a la luz de la luna."
-        ],
-        fallbackWiki: "Ohrdruf es una ciudad situada en el distrito de Gotha, en el estado de Turingia, Alemania. Ubicada en el borde norte del bosque de Turingia, desempeñó un papel fundamental en la adolescencia y formación musical temprana de Johann Sebastian Bach entre 1695 y 1700.",
-        workTitle: "Capriccio sobre la partida de su hermano querido, BWV 992",
-        bwv: "BWV 992 (Capriccio sopra la lontananza del suo fratello dilettissimo)",
-        youtubeId: "kR5c_43R_t4",
-        ytMusicQuery: "Bach Capriccio BWV 992",
-        musicNotes: "Una de las escasas obras programáticas de Bach, escrita en su juventud temprana. Retrata con afecto y humor barroco las emociones de despedida de un hermano que parte de viaje, culminando en una fuga que imita la corneta del postillón."
-    },
-    {
-        id: 3,
-        city: "Lüneburg",
-        wikiTitle: "Luneburgo",
-        region: "Baja Sajonia, Alemania",
-        years: "1700–1702",
-        subtitle: "Coro de San Miguel y viajes a Hamburgo",
-        coords: [53.2464, 10.4115],
-        zoom: 13,
-        role: "Corista (Mettenchor) en la Iglesia de San Miguel y estudiante",
-        story: [
-            "A los quince años, buscando independencia económica, Bach viajó más de 300 kilómetros hacia el norte hasta Lüneburg, donde fue admitido gracias a su hermosa voz de soprano en el selecto coro de maitines de la Iglesia de San Miguel (Michaeliskirche).",
-            "Allí tuvo acceso a una extraordinaria biblioteca musical y conoció al organista Georg Böhm, quien influyó profundamente en su estilo coral. Desde Lüneburg realizó caminatas hasta Hamburgo para escuchar al legendario organista Johann Adam Reincken en la iglesia de Santa Catalina y familiarizarse con la ópera alemana."
-        ],
-        fallbackWiki: "Luneburgo (en alemán Lüneburg) es una antigua ciudad hanseática en el estado de Baja Sajonia, al norte de Alemania. Conocida por su arquitectura gótica de ladrillo y su histórica riqueza salinera, acogió a Johann Sebastian Bach como joven corista entre 1700 y 1702.",
-        workTitle: "Partita coral 'Christ, der du bist der helle Tag', BWV 766",
-        bwv: "BWV 766 (Partitas corales para órgano)",
-        youtubeId: "j4E85X_sW3s",
-        ytMusicQuery: "Bach Partita coral Christ der du bist der helle Tag BWV 766",
-        musicNotes: "Compuesta bajo el influjo directo de Georg Böhm en Lüneburg, esta serie de variaciones sobre un coral luterano demuestra el temprano dominio de Bach sobre las texturas del órgano del norte de Alemania."
-    },
-    {
-        id: 4,
-        city: "Arnstadt",
-        wikiTitle: "Arnstadt",
-        region: "Turingia, Alemania",
-        years: "1703–1707",
-        subtitle: "Primer puesto como organista y viaje a Lübeck",
-        coords: [50.8342, 10.9469],
-        zoom: 13,
-        role: "Organista de la Iglesia Nueva (Neue Kirche, hoy Bachkirche)",
-        story: [
-            "En agosto de 1703, tras probar el flamante órgano construido por Johann Friedrich Wender, Bach asumió a los 18 años su primer cargo oficial como organista en la Iglesia Nueva de Arnstadt. Su virtuosismo ya comenzaba a asombrar a sus contemporáneos.",
-            "En octubre de 1705 pidió un permiso de cuatro semanas para caminar más de 400 kilómetros hasta Lübeck con el fin de escuchar los célebres Abendmusiken de Dietrich Buxtehude. Bach quedó tan fascinado que se ausentó casi cuatro meses, lo que le valió severas reprimendas del consistorio de Arnstadt a su regreso, además de quejas por sus audaces armonizaciones en los corales."
-        ],
-        fallbackWiki: "Arnstadt es una de las ciudades más antiguas de Turingia, Alemania, situada a orillas del río Gera. Es mundialmente reconocida por ser el lugar donde Johann Sebastian Bach obtuvo su primer puesto titular como organista en 1703.",
-        workTitle: "Toccata y Fuga en Re menor, BWV 565",
-        bwv: "BWV 565 (Obra maestra para órgano)",
-        youtubeId: "ho9rZjlsyYY",
-        ytMusicQuery: "Bach Toccata y Fuga en Re menor BWV 565",
-        musicNotes: "La obra para órgano más célebre del repertorio universal. Su carácter improvisatorio, sus dramáticos pasajes en estilo stylus phantasticus y sus audaces disonancias reflejan el impacto de su viaje a Lübeck para escuchar a Buxtehude."
-    },
-    {
-        id: 5,
-        city: "Mühlhausen",
-        wikiTitle: "Mühlhausen (Turingia)",
-        region: "Turingia, Alemania",
-        years: "1707–1708",
-        subtitle: "Organista en San Blas y boda con Maria Barbara",
-        coords: [51.2094, 10.4589],
-        zoom: 13,
-        role: "Organista de la Iglesia de San Blas (Divi Blasii)",
-        story: [
-            "En junio de 1707, Bach se trasladó a la ciudad imperial libre de Mühlhausen como organista de la prestigiosa iglesia de San Blas. Ese mismo año, en octubre, contrajo matrimonio con su prima segunda Maria Barbara Bach en la cercana aldea de Dornheim.",
-            "En Mühlhausen compuso sus primeras grandes cantatas sacras y supervisó la reforma del órgano de San Blas. Sin embargo, las tensiones teológicas entre el pietismo austero de su párroco y el luteranismo ortodoxo que favorecía la música elaborada llevaron a Bach a presentar su renuncia tras apenas un año."
-        ],
-        fallbackWiki: "Mühlhausen es una histórica ciudad en el noroeste de Turingia, Alemania, célebre por sus murallas medievales conservadas y sus numerosas iglesias góticas, entre ellas Divi Blasii, donde Bach sirvió como organista entre 1707 y 1708.",
-        workTitle: "Cantata 'Gott ist mein König', BWV 71",
-        bwv: "BWV 71 (Cantata festiva para el cambio de concejo)",
-        youtubeId: "7t1_X_L238E",
-        ytMusicQuery: "Bach Cantata Gott ist mein Konig BWV 71",
-        musicNotes: "Escrita para la inauguración del nuevo concejo municipal de Mühlhausen en febrero de 1708, fue la única cantata de Bach impresa durante su vida, destacando por su brillante orquestación con trompetas, timbales y coros espaciales."
-    },
-    {
-        id: 6,
-        city: "Weimar",
-        wikiTitle: "Weimar",
-        region: "Turingia, Alemania",
-        years: "1708–1717",
-        subtitle: "Organista de la corte y Konzertmeister",
-        coords: [50.9795, 11.3235],
-        zoom: 13,
-        role: "Organista de la Corte Ducal y Maestro de Conciertos (Konzertmeister)",
-        story: [
-            "En 1708 Bach ingresó al servicio del duque Guillermo Ernesto en Weimar. Durante estos nueve años alcanzó la cima como virtuoso del órgano, escribiendo la mayor parte de sus grandes preludios, tocatas, fugas y el Orgelbüchlein (Pequeño libro para órgano). Aquí nacieron también sus hijos Wilhelm Friedemann y Carl Philipp Emanuel.",
-            "Ascendido a Konzertmeister en 1714 con el encargo de componer una cantata mensual, Bach estudió intensamente los conciertos italianos de Antonio Vivaldi, asimilando su claridad formal y dinamismo rítmico. Cuando en 1717 el duque le negó el puesto de Kapellmeister y Bach insistió en aceptar una oferta en Köthen, el duque lo mantuvo arrestado durante casi un mes antes de licenciarlo con desagrado."
-        ],
-        fallbackWiki: "Weimar es una ciudad culturalmente emblemática de Turingia, Alemania, célebre tanto por el clasicismo de Goethe y Schiller como por haber sido el hogar de Johann Sebastian Bach durante su gran etapa creativa como organista de corte (1708–1717).",
-        workTitle: "Passacaglia y Fuga en Do menor, BWV 582",
-        bwv: "BWV 582 (Arquitectura contrapuntística para órgano)",
-        youtubeId: "Ch5vWBtLnMY",
-        ytMusicQuery: "Bach Passacaglia y Fuga en Do menor BWV 582",
-        musicNotes: "Monumental serie de veinte variaciones sobre un bajo ostinato de ocho compases seguida de una doble fuga. Representa la síntesis perfecta entre la tradición de Buxtehude y el rigor estructural desarrollado por Bach en Weimar."
-    },
-    {
-        id: 7,
-        city: "Köthen",
-        wikiTitle: "Köthen (Anhalt)",
-        region: "Sajonia-Anhalt, Alemania",
-        years: "1717–1723",
-        subtitle: "Kapellmeister del príncipe Leopoldo; obras instrumentales",
-        coords: [51.7508, 11.9742],
-        zoom: 13,
-        role: "Maestro de Capilla (Kapellmeister) de la Corte de Anhalt-Köthen",
-        story: [
-            "En Köthen, Bach disfrutó del más alto rango social de su carrera al servicio del joven príncipe Leopoldo de Anhalt-Köthen, un apasionado melómano que tocaba el violín, la viola da gamba y el clavecín. Debido a que la corte era calvinista y no empleaba música elaborada en el culto, Bach volcó su genio en la música instrumental, orquestal y de cámara.",
-            "En este período surgieron los Conciertos de Brandeburgo, las Suites para violonchelo solo, las Sonatas y Partitas para violín solo y el primer libro de El clave bien temperado. Sin embargo, la tragedia golpeó en 1720 cuando su esposa Maria Barbara falleció repentinamente mientras Bach viajaba con el príncipe. En diciembre de 1721 se casó con la soprano Anna Magdalena Wilcke."
-        ],
-        fallbackWiki: "Köthen (Anhalt) es una ciudad del estado de Sajonia-Anhalt, Alemania. Su palacio residencial fue el escenario de la etapa más fecunda de Johann Sebastian Bach en el ámbito de la música instrumental y de cámara entre 1717 y 1723.",
-        workTitle: "Concierto de Brandeburgo N.º 3 en Sol mayor, BWV 1048",
-        bwv: "BWV 1048 (Seis Conciertos de Brandeburgo)",
-        youtubeId: "pdsyNwUoON0",
-        ytMusicQuery: "Bach Concierto de Brandeburgo 3 BWV 1048",
-        musicNotes: "Escrito para una brillante formación de nueve instrumentos de cuerda divididos en tres grupos (tres violines, tres violas y tres violonchelos) más bajo continuo, es un prodigio de energía rítmica y diálogo contrapuntístico."
-    },
-    {
-        id: 8,
-        city: "Leipzig",
-        wikiTitle: "Leipzig",
-        region: "Sajonia, Alemania",
-        years: "1723–1750",
-        subtitle: "Thomaskantor en Santo Tomás; obras sacras monumentales",
-        coords: [51.3397, 12.3731],
-        zoom: 13,
-        role: "Thomaskantor (Cantor de Santo Tomás) y Director Musices de la ciudad",
-        story: [
-            "En mayo de 1723, Bach asumió uno de los cargos musicales más prestigiosos de la Alemania protestante: Cantor de la Iglesia y Escuela de Santo Tomás (Thomaskirche) y director musical de las principales iglesias de Leipzig. Allí residió los últimos 27 años de su vida.",
-            "Durante sus primeros años compuso ciclos completos de cantatas semanales para todo el año litúrgico, además de monumentos universales como la Pasión según San Juan, la Pasión según San Mateo, el Oratorio de Navidad y la Misa en Si menor. En su última década, dirigiendo el Collegium Musicum y explorando las cumbres de la especulación contrapuntística, creó las Variaciones Goldberg, la Ofrenda Musical y El arte de la fuga antes de fallecer en Leipzig el 28 de julio de 1750."
-        ],
-        fallbackWiki: "Leipzig es la ciudad más poblada del estado federado de Sajonia, Alemania. Célebre por su tradición comercial, universitaria y musical, fue el hogar de Johann Sebastian Bach desde 1723 hasta su muerte en 1750, donde reposan sus restos en la Iglesia de Santo Tomás.",
-        workTitle: "Pasión según San Mateo, BWV 244 / El arte de la fuga, BWV 1080",
-        bwv: "BWV 244 (Coro inicial: 'Kommt, ihr Töchter, helft mir klagen')",
-        youtubeId: "ZwVW1ttVhuQ",
-        ytMusicQuery: "Bach Pasion segun San Mateo BWV 244",
-        musicNotes: "Considerada una de las cumbres espirituales y artísticas de la humanidad, la Pasión según San Mateo despliega doble coro y doble orquesta en Leipzig para narrar el drama evangélico con una profundidad expresiva sin igual."
-    }
+  {
+     id: 1,
+     city: "Eisenach",
+     wikiTitle: "Eisenach",
+     region: "Turingia, Alemania",
+     years: "1685–1695",
+     subtitle: "Nacimiento e infancia",
+     coords: [50.9747, 10.3245],
+     zoom: 13,
+     role: "Infancia en el seno de una dinastía musical y escolar en la Georgenschule",
+     story: [
+         "Johann Sebastian Bach nació en Eisenach el 21 de marzo de 1685 (calendario juliano), hijo de Johann Ambrosius Bach, director de los músicos de la ciudad, y Maria Elisabeth Lämmerhirt. Desde su más tierna infancia estuvo rodeado de música instrumental y litúrgica en la Iglesia de San Jorge (Georgenkirche), donde fue bautizado.",
+         "Su padre le enseñó los fundamentos del violín y el clavecín, mientras que su primo Johann Christoph Bach, organista de la ciudad, le introdujo en los secretos del órgano. Sin embargo, esta etapa feliz terminó abruptamente con la muerte de su madre en 1694 y de su padre en febrero de 1695, dejándolo huérfano a los nueve años."
+     ],
+     fallbackWiki: "Eisenach es una ciudad histórica del estado federado de Turingia, Alemania, situada al pie del bosque de Turingia. Es célebre por el Castillo de Wartburg —donde Martín Lutero tradujo el Nuevo Testamento— y por ser la ciudad natal de Johann Sebastian Bach.",
+     workTitle: "Preludio y Fuga en Do Mayor, BWV 846",
+     bwv: "BWV 846 (El clave bien temperado, Libro I)",
+     youtubeId: "PXMVkQ70I88",
+     ytMusicQuery: "Bach Preludio y Fuga en Do Mayor BWV 846",
+     musicNotes: "Aunque fue compilado años más tarde en Köthen, el célebre Preludio en Do mayor BWV 846 representa la pureza pedagógica y armónica que cimentó la formación inicial de Bach en los instrumentos de teclado."
+  },
+  {
+     id: 2,
+     city: "Ohrdruf",
+     wikiTitle: "Ohrdruf",
+     region: "Turingia, Alemania",
+     years: "1695–1700",
+     subtitle: "Formación con su hermano Johann Christoph",
+     coords: [50.8278, 10.7328],
+     zoom: 13,
+     role: "Estudiante en el Liceo y aprendiz de teclado bajo tutela fraternal",
+     story: [
+         "Tras quedar huérfano, el joven Johann Sebastian se trasladó a Ohrdruf para vivir bajo el cuidado de su hermano mayor, Johann Christoph Bach, quien era organista en la iglesia de San Miguel y había sido alumno del célebre Johann Pachelbel.",
+         "En Ohrdruf, Bach asistió al prestigioso Liceo local y recibió lecciones rigurosas de órgano y composición. Cuenta la biografía temprana (el Nekrolog) que, ante la prohibición de su hermano de usar un manuscrito con obras de maestros como Froberger, Kerll y Pachelbel, Bach lo copió a escondidas durante seis meses a la luz de la luna."
+     ],
+     fallbackWiki: "Ohrdruf es una ciudad situada en el distrito de Gotha, en el estado de Turingia, Alemania. Ubicada en el borde norte del bosque de Turingia, desempeñó un papel fundamental en la adolescencia y formación musical temprana de Johann Sebastian Bach entre 1695 y 1700.",
+     workTitle: "Capriccio sobre la partida de su hermano querido, BWV 992",
+     bwv: "BWV 992 (Capriccio sopra la lontananza del suo fratello dilettissimo)",
+     youtubeId: "3q1E1h9Dzyo",
+     ytMusicQuery: "Bach Capriccio BWV 992",
+     musicNotes: "Una de las escasas obras programáticas de Bach, escrita en su juventud temprana. Retrata con afecto y humor barroco las emociones de despedida de un hermano que parte de viaje, culminando en una fuga que imita la corneta del postillón."
+  },
+  {
+     id: 3,
+     city: "Lüneburg",
+     wikiTitle: "Luneburgo",
+     region: "Baja Sajonia, Alemania",
+     years: "1700–1702",
+     subtitle: "Coro de San Miguel y viajes a Hamburgo",
+     coords: [53.2464, 10.4115],
+     zoom: 13,
+     role: "Corista (Mettenchor) en la Iglesia de San Miguel y estudiante",
+     story: [
+         "A los quince años, buscando independencia económica, Bach viajó más de 300 kilómetros hacia el norte hasta Lüneburg, donde fue admitido gracias a su hermosa voz de soprano en el selecto coro de maitines de la Iglesia de San Miguel (Michaeliskirche).",
+         "Allí tuvo acceso a una extraordinaria biblioteca musical y conoció al organista Georg Böhm, quien influyó profundamente en su estilo coral. Desde Lüneburg realizó caminatas hasta Hamburgo para escuchar al legendario organista Johann Adam Reincken en la iglesia de Santa Catalina y familiarizarse con la ópera alemana."
+     ],
+     fallbackWiki: "Luneburgo (en alemán Lüneburg) es una antigua ciudad hanseática en el estado de Baja Sajonia, al norte de Alemania. Conocida por su arquitectura gótica de ladrillo y su histórica riqueza salinera, acogió a Johann Sebastian Bach como joven corista entre 1700 y 1702.",
+     workTitle: "Partita coral 'Christ, der du bist der helle Tag', BWV 766",
+     bwv: "BWV 766 (Partitas corales para órgano)",
+     youtubeId: "JGus2RYI01k",
+     ytMusicQuery: "Bach Partita coral Christ der du bist der helle Tag BWV 766",
+     musicNotes: "Compuesta bajo el influjo directo de Georg Böhm en Lüneburg, esta serie de variaciones sobre un coral luterano demuestra el temprano dominio de Bach sobre las texturas del órgano del norte de Alemania."
+  },
+  {
+     id: 4,
+     city: "Arnstadt",
+     wikiTitle: "Arnstadt",
+     region: "Turingia, Alemania",
+     years: "1703–1707",
+     subtitle: "Primer puesto como organista y viaje a Lübeck",
+     coords: [50.8342, 10.9469],
+     zoom: 13,
+     role: "Organista de la Iglesia Nueva (Neue Kirche, hoy Bachkirche)",
+     story: [
+         "En agosto de 1703, tras probar el flamante órgano construido por Johann Friedrich Wender, Bach asumió a los 18 años su primer cargo oficial como organista en la Iglesia Nueva de Arnstadt. Su virtuosismo ya comenzaba a asombrar a sus contemporáneos.",
+         "En octubre de 1705 pidió un permiso de cuatro semanas para caminar más de 400 kilómetros hasta Lübeck con el fin de escuchar los célebres Abendmusiken de Dietrich Buxtehude. Bach quedó tan fascinado que se ausentó casi cuatro meses, lo que le valió severas reprimendas del consistorio de Arnstadt a su regreso, además de quejas por sus audaces armonizaciones en los corales."
+     ],
+     fallbackWiki: "Arnstadt es una de las ciudades más antiguas de Turingia, Alemania, situada a orillas del río Gera. Es mundialmente reconocida por ser el lugar donde Johann Sebastian Bach obtuvo su primer puesto titular como organista en 1703.",
+     workTitle: "Toccata y Fuga en Re menor, BWV 565",
+     bwv: "BWV 565 (Obra maestra para órgano)",
+     youtubeId: "ho9rZjlsyYY",
+     ytMusicQuery: "Bach Toccata y Fuga en Re menor BWV 565",
+     musicNotes: "La obra para órgano más célebre del repertorio universal. Su carácter improvisatorio, sus dramáticos pasajes en estilo stylus phantasticus y sus audaces disonancias reflejan el impacto de su viaje a Lübeck para escuchar a Buxtehude."
+  },
+  {
+     id: 5,
+     city: "Mühlhausen",
+     wikiTitle: "Mühlhausen (Turingia)",
+     region: "Turingia, Alemania",
+     years: "1707–1708",
+     subtitle: "Organista en San Blas y boda con Maria Barbara",
+     coords: [51.2094, 10.4589],
+     zoom: 13,
+     role: "Organista de la Iglesia de San Blas (Divi Blasii)",
+     story: [
+         "En junio de 1707, Bach se trasladó a la ciudad imperial libre de Mühlhausen como organista de la prestigiosa iglesia de San Blas. Ese mismo año, en octubre, contrajo matrimonio con su prima segunda Maria Barbara Bach en la cercana aldea de Dornheim.",
+         "En Mühlhausen compuso sus primeras grandes cantatas sacras y supervisó la reforma del órgano de San Blas. Sin embargo, las tensiones teológicas entre el pietismo austero de su párroco y el luteranismo ortodoxo que favorecía la música elaborada llevaron a Bach a presentar su renuncia tras apenas un año."
+     ],
+     fallbackWiki: "Mühlhausen es una histórica ciudad en el noroeste de Turingia, Alemania, célebre por sus murallas medievales conservadas y sus numerosas iglesias góticas, entre ellas Divi Blasii, donde Bach sirvió como organista entre 1707 y 1708.",
+     workTitle: "Cantata 'Gott ist mein König', BWV 71",
+     bwv: "BWV 71 (Cantata festiva para el cambio de concejo)",
+     youtubeId: "6LdC03ikkNI",
+     ytMusicQuery: "Bach Cantata Gott ist mein Konig BWV 71",
+     musicNotes: "Escrita para la inauguración del nuevo concejo municipal de Mühlhausen en febrero de 1708, fue la única cantata de Bach impresa durante su vida, destacando por su brillante orquestación con trompetas, timbales y coros espaciales."
+  },
+  {
+     id: 6,
+     city: "Weimar",
+     wikiTitle: "Weimar",
+     region: "Turingia, Alemania",
+     years: "1708–1717",
+     subtitle: "Organista de la corte y Konzertmeister",
+     coords: [50.9795, 11.3235],
+     zoom: 13,
+     role: "Organista de la Corte Ducal y Maestro de Conciertos (Konzertmeister)",
+     story: [
+         "En 1708 Bach ingresó al servicio del duque Guillermo Ernesto en Weimar. Durante estos nueve años alcanzó la cima como virtuoso del órgano, escribiendo la mayor parte de sus grandes preludios, tocatas, fugas y el Orgelbüchlein (Pequeño libro para órgano). Aquí nacieron también sus hijos Wilhelm Friedemann y Carl Philipp Emanuel.",
+         "Ascendido a Konzertmeister en 1714 con el encargo de componer una cantata mensual, Bach estudió intensamente los conciertos italianos de Antonio Vivaldi, asimilando su claridad formal y dinamismo rítmico. Cuando en 1717 el duque le negó el puesto de Kapellmeister y Bach insistió en aceptar una oferta en Köthen, el duque lo mantuvo arrestado durante casi un mes antes de licenciarlo con desagrado."
+     ],
+     fallbackWiki: "Weimar es una ciudad culturalmente emblemática de Turingia, Alemania, célebre tanto por el clasicismo de Goethe y Schiller como por haber sido el hogar de Johann Sebastian Bach durante su gran etapa creativa como organista de corte (1708–1717).",
+     workTitle: "Passacaglia y Fuga en Do menor, BWV 582",
+     bwv: "BWV 582 (Arquitectura contrapuntística para órgano)",
+     youtubeId: "zzBXZ__LN_M",
+     ytMusicQuery: "Bach Passacaglia y Fuga en Do menor BWV 582",
+     musicNotes: "Monumental serie de veinte variaciones sobre un bajo ostinato de ocho compases seguida de una doble fuga. Representa la síntesis perfecta entre la tradición de Buxtehude y el rigor estructural desarrollado por Bach en Weimar."
+  },
+  {
+     id: 7,
+     city: "Köthen",
+     wikiTitle: "Köthen (Anhalt)",
+     region: "Sajonia-Anhalt, Alemania",
+     years: "1717–1723",
+     subtitle: "Kapellmeister del príncipe Leopoldo; obras instrumentales",
+     coords: [51.7508, 11.9742],
+     zoom: 13,
+     role: "Maestro de Capilla (Kapellmeister) de la Corte de Anhalt-Köthen",
+     story: [
+         "En Köthen, Bach disfrutó del más alto rango social de su carrera al servicio del joven príncipe Leopoldo de Anhalt-Köthen, un apasionado melómano que tocaba el violín, la viola da gamba y el clavecín. Debido a que la corte era calvinista y no empleaba música elaborada en el culto, Bach volcó su genio en la música instrumental, orquestal y de cámara.",
+         "En este período surgieron los Conciertos de Brandeburgo, las Suites para violonchelo solo, las Sonatas y Partitas para violín solo y el primer libro de El clave bien temperado. Sin embargo, la tragedia golpeó en 1720 cuando su esposa Maria Barbara falleció repentinamente mientras Bach viajaba con el príncipe. En diciembre de 1721 se casó con la soprano Anna Magdalena Wilcke."
+     ],
+     fallbackWiki: "Köthen (Anhalt) es una ciudad del estado de Sajonia-Anhalt, Alemania. Su palacio residencial fue el escenario de la etapa más fecunda de Johann Sebastian Bach en el ámbito de la música instrumental y de cámara entre 1717 y 1723.",
+     workTitle: "Concierto de Brandeburgo N.º 3 en Sol mayor, BWV 1048",
+     bwv: "BWV 1048 (Seis Conciertos de Brandeburgo)",
+     youtubeId: "pdsyNwUoON0",
+     ytMusicQuery: "Bach Concierto de Brandeburgo 3 BWV 1048",
+     musicNotes: "Escrito para una brillante formación de nueve instrumentos de cuerda divididos en tres grupos (tres violines, tres violas y tres violonchelos) más bajo continuo, es un prodigio de energía rítmica y diálogo contrapuntístico."
+  },
+  {
+     id: 8,
+     city: "Leipzig",
+     wikiTitle: "Leipzig",
+     region: "Sajonia, Alemania",
+     years: "1723–1750",
+     subtitle: "Thomaskantor en Santo Tomás; obras sacras monumentales",
+     coords: [51.3397, 12.3731],
+     zoom: 13,
+     role: "Thomaskantor (Cantor de Santo Tomás) y Director Musices de la ciudad",
+     story: [
+         "En mayo de 1723, Bach asumió uno de los cargos musicales más prestigiosos de la Alemania protestante: Cantor de la Iglesia y Escuela de Santo Tomás (Thomaskirche) y director musical de las principales iglesias de Leipzig. Allí residió los últimos 27 años de su vida.",
+         "Durante sus primeros años compuso ciclos completos de cantatas semanales para todo el año litúrgico, además de monumentos universales como la Pasión según San Juan, la Pasión según San Mateo, el Oratorio de Navidad y la Misa en Si menor. En su última década, dirigiendo el Collegium Musicum y explorando las cumbres de la especulación contrapuntística, creó las Variaciones Goldberg, la Ofrenda Musical y El arte de la fuga antes de fallecer en Leipzig el 28 de julio de 1750."
+     ],
+     fallbackWiki: "Leipzig es la ciudad más poblada del estado federado de Sajonia, Alemania. Célebre por su tradición comercial, universitaria y musical, fue el hogar de Johann Sebastian Bach desde 1723 hasta su muerte en 1750, donde reposan sus restos en la Iglesia de Santo Tomás.",
+     workTitle: "Pasión según San Mateo, BWV 244 / El arte de la fuga, BWV 1080",
+     bwv: "BWV 244 (Coro inicial: 'Kommt, ihr Töchter, helft mir klagen')",
+     youtubeId: "ZwVW1ttVhuQ",
+     ytMusicQuery: "Bach Pasion segun San Mateo BWV 244",
+     musicNotes: "Considerada una de las cumbres espirituales y artísticas de la humanidad, la Pasión según San Mateo despliega doble coro y doble orquesta en Leipzig para narrar el drama evangélico con una profundidad expresiva sin igual."
+  }
 ]
